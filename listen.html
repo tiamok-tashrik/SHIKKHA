@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>SHIKKHA Listen</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+body{margin:0 auto;max-width:640px;background:#0d1424;color:#fff;font:18px system-ui,sans-serif;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
+button,.pick,select,input[type=range]{font:inherit;width:100%;box-sizing:border-box;margin:5px 0}
+button,.pick{display:block;padding:18px;border:0;border-radius:12px;background:#ffd166;color:#111;font-weight:800;text-align:center}
+.pick input{display:block;margin:8px auto 0;max-width:100%}
+.row{display:flex;gap:8px}#lines p{margin:4px 0;padding:8px;border-radius:8px;cursor:pointer}
+#lines p[aria-current]{background:#2a4a7a;outline:3px solid #ffd166}a{color:#8be5ff}:focus-visible{outline:3px solid #fff}
+</style></head><body>
+<a href="index.html">Back to SHIKKHA</a><h1>Listen · শোনো</h1>
+<label class="pick">Choose a PDF · PDF বেছে নাও<input type="file" id="file" accept="application/pdf"></label>
+<p id="msg" role="status"></p>
+<button id="play">▶ Play · চালাও</button>
+<div class="row"><button id="prev">⏮ Previous line</button><button id="next">Next line ⏭</button></div>
+<label>Speed<input type="range" id="rate" min="0.5" max="2" step="0.1" value="1"></label>
+<div id="lines"></div>
+<script type="module">
+const $=id=>document.getElementById(id),say=t=>$('msg').textContent=t,tts=window.speechSynthesis;
+let lines=[],i=0,on=false,run=0,load=0,keep;
+function stop(){on=false;run++;tts&&tts.cancel();$('play').textContent='▶ Play · চালাও'}
+function show(){[...$('lines').children].forEach((p,n)=>n===i?p.setAttribute('aria-current','true'):p.removeAttribute('aria-current'));$('lines').children[i]?.scrollIntoView({block:'center'})}
+function speak(){
+  const my=++run;tts.cancel();show();
+  // split a line into Bangla and English runs so each gets the right voice
+  const parts=lines[i].match(/[\u0980-\u09FF][^A-Za-z]*|[^\u0980-\u09FF]+/g)||[lines[i]];
+  let k=0;
+  (function part(){
+    if(my!==run)return;
+    if(k>=parts.length){if(i<lines.length-1){i++;speak()}else{stop();say('Finished · শেষ')}return}
+    const text=parts[k++],bn=/[\u0980-\u09FF]/.test(text),u=new SpeechSynthesisUtterance(text),vs=tts.getVoices();
+    const v=vs.find(v=>v.lang.toLowerCase().startsWith(bn?'bn':'en'));
+    u.lang=v?v.lang:bn?'bn-BD':'en-US';if(v)u.voice=v;u.rate=+$('rate').value;
+    if(bn&&!v&&vs.length)say('No Bangla voice found. Add Bangla in your phone\'s text-to-speech settings.');
+    u.onend=part;u.onerror=e=>{if(my===run&&e.error!=='interrupted'&&e.error!=='canceled'){stop();say('Could not speak: '+e.error)}};
+    keep=u;tts.speak(u);
+  })();
+}
+function play(){if(!tts)return say('This browser cannot read aloud. Try Chrome.');if(!lines.length)return say('Choose a PDF first · আগে PDF বেছে নাও');if(on)return stop();on=true;$('play').textContent='⏸ Pause · থামাও';speak()}
+function move(n){if(!lines.length)return;i=Math.max(0,Math.min(lines.length-1,n));on?speak():show()}
+$('play').onclick=play;$('prev').onclick=()=>move(i-1);$('next').onclick=()=>move(i+1);
+$('file').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;const my=++load;stop();lines=[];i=0;$('lines').textContent='';say('Reading the PDF…');
+  try{
+    const pdf=await import('./vendor/pdf.min.mjs');pdf.GlobalWorkerOptions.workerSrc='./vendor/pdf.worker.min.mjs';
+    const doc=await pdf.getDocument({data:await f.arrayBuffer()}).promise,out=[];
+    for(let n=1;n<=doc.numPages;n++){
+      say(`Page ${n} of ${doc.numPages}…`);
+      let line='';const push=()=>{if(line.trim())out.push(line.trim().normalize('NFC'));line=''};
+      for(const t of (await(await doc.getPage(n)).getTextContent()).items){line+=t.str;if(t.hasEOL)push()}
+      push();if(my!==load)return;
+    }
+    lines=out;
+    lines.forEach((t,n)=>{const p=document.createElement('p');p.textContent=t;p.onclick=()=>move(n);$('lines').append(p)});
+    say(lines.length?`Ready: ${lines.length} lines. Press Play.`:'No text found. This PDF may be scanned pictures.');
+  }catch(err){if(my===load)say('Could not open this PDF.')}
+};
+addEventListener('pagehide',stop);tts&&tts.getVoices();
+</script></body></html>

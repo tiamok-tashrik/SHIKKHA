@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TIAMOK Chess</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1020;--card:#161c33;--line:#2a3356;--ink:#f3f1e8;--mut:#9aa3c4;--gold:#e3b657;--light:#ece3cc;--dark:#56759a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#232d55,var(--bg) 60%) fixed var(--bg);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif}
+main{margin:0 auto;padding:10px 12px 20px;width:100%;max-width:520px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 14px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}button:disabled{opacity:.4;cursor:default}
+header{display:flex;align-items:center;gap:10px;height:40px;margin-bottom:8px}
+#snd{padding:4px 8px;font-size:17px}
+header a{color:var(--mut);text-decoration:none;font-size:28px;padding:0 8px}
+header h1{font-size:17px;margin:0;flex:1;letter-spacing:.04em}header h1 i{font-style:normal;color:var(--gold)}
+#left{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--mut)}#left s{width:8px;height:8px;border-radius:50%;background:var(--line)}#left s.on{background:var(--gold)}
+h2{font-size:13px;font-weight:600;color:var(--mut);margin:18px 0 8px}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pick button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px;min-width:0}
+.pick button b{font-size:15px}.pick button small{color:var(--mut);font-size:12px}.pick button svg{width:44px;height:44px}
+.pick button[aria-pressed=true]{border-color:var(--gold);background:linear-gradient(#e3b65730,#e3b65710);box-shadow:inset 0 0 0 1px var(--gold)}
+#play{width:100%;margin-top:22px;padding:16px;font-size:18px;font-weight:700;border:0;background:linear-gradient(#f2cb72,#d49d36);color:#1c1405}
+#record{text-align:center;color:var(--mut);font-size:13px}
+#game{width:min(100%,calc(100vh - 295px));min-width:min(100%,296px);margin:0 auto}
+.player{display:flex;align-items:center;gap:10px;padding:8px 0}
+.face{width:38px;height:38px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none}.face svg{width:30px;height:30px}
+.who{flex:1;min-width:0}.who b{display:block;font-size:14px}.taken{display:flex;align-items:center;height:18px;font-size:12px;color:var(--mut)}.taken svg{width:18px;height:18px;margin-right:-7px;filter:drop-shadow(0 0 1px #fff9)}.taken em{font-style:normal;margin-left:11px}
+.time{font:600 24px/1 ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;padding:8px 10px;min-width:88px;text-align:right;border-radius:9px;background:var(--card);color:var(--mut)}
+.on .time{background:var(--ink);color:#141828}.low .time{background:#c9403a;color:#fff}
+.wrap{position:relative}
+#board{display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);aspect-ratio:1;width:100%;border-radius:6px;overflow:hidden;box-shadow:0 14px 36px #0008;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#board button.lifted svg{opacity:.25}
+#ghost{position:fixed;transform:translate(-50%,-50%);pointer-events:none;z-index:20;filter:drop-shadow(0 8px 8px #0008)}#ghost svg{width:100%;height:100%}
+#board button{position:relative;border:0;border-radius:0;padding:0;background:var(--light);min-width:0;min-height:0}
+#board button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px;z-index:3}
+#board button.d{background:var(--dark)}
+#board button.last{background:#e8d67f}#board button.d.last{background:#a9a256}
+#board button.sel{background:#8fcf8a}#board button.check{background:radial-gradient(circle,#ff5a4f 30%,#c9403a 75%)}
+#board svg{position:absolute;inset:3%;width:94%;height:94%;z-index:1;pointer-events:none;filter:drop-shadow(0 2px 1px #0005)}
+#board button.to::after{content:"";position:absolute;inset:35%;border-radius:50%;background:#1b2a1d66}
+#board button.to.cap::after{inset:4%;background:none;border:4px solid #1b2a1d66;z-index:2}
+.coord{position:absolute;font:600 9px system-ui;color:var(--dark)}.d .coord{color:var(--light)}.coord.r{left:2px;top:1px}.coord.f{right:3px;bottom:0}
+.over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#090c18a8;border-radius:6px;z-index:4;padding:12px}
+.over>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center;width:min(270px,100%)}
+.over b{display:block;font-size:21px}.over p{margin:4px 0 14px;color:var(--mut)}.over button{width:100%;margin-top:8px}.over .main,#promo button:hover{border-color:var(--gold)}
+#promo{display:flex;gap:8px}#promo button{width:58px;height:62px;padding:4px}#promo svg{width:100%;height:100%}
+#status{text-align:center;min-height:21px;margin:4px 0;color:var(--mut);font-size:13px}
+#moves{position:relative;display:flex;gap:10px;overflow-x:auto;white-space:nowrap;background:var(--card);border-radius:10px;padding:8px 12px;font-size:13px;min-height:36px;scrollbar-width:none}#moves span i{font-style:normal;color:var(--mut);margin-right:4px}
+#nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0}#nav button{padding:8px;display:flex;justify-content:center}
+#nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#moves button{border:0;background:none;padding:0 4px;border-radius:5px}#moves button.cur{background:var(--gold);color:#1c1405}
+#res{width:100%;margin-top:8px}#res.armed{background:#c9403a;border-color:#c9403a}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<header><a href="./" id="back" aria-label="Back">‹</a><h1><i>TIAMOK</i> CHESS</h1><div id="left"></div><button id="snd" type="button"></button></header>
+<section id="setup" hidden>
+<h2 id="h-lv"></h2><div class="pick" id="lv"></div>
+<h2 id="h-tc"></h2><div class="pick" id="tc"></div>
+<h2 id="h-side"></h2><div class="pick" id="side"></div>
+<button id="play"></button><p id="record"></p>
+</section>
+<section id="game" hidden>
+<div class="player" id="top"></div>
+<div class="wrap"><div id="board"></div><div class="over" id="over" hidden></div></div>
+<div class="player" id="bottom"></div>
+<div id="status" role="status" aria-live="polite"></div>
+<div id="nav"><button type="button" id="first"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5l-8 7 8 7M7 5v14"/></svg></button><button type="button" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-8 7 8 7"/></svg></button><button type="button" id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l8 7-8 7"/></svg></button><button type="button" id="last"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l8 7-8 7M17 5v14"/></svg></button></div>
+<div id="moves"></div>
+<button id="res"></button>
+</section>
+</main><script src="chess-engine.js"></script><script src="chess.js"></script></body></html>

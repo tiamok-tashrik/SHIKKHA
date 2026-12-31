@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Tiamok Chase</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+body{margin:0;background:#1d1430;color:#f6ecd2;font:600 15px Georgia,serif;text-align:center;touch-action:none;user-select:none;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1{margin:6px;font-size:22px}#hud{margin:4px}
+canvas{width:min(96vw,54vh,570px);border:3px solid #d9a441}
+button{font:inherit;background:#f6ecd2;color:#1d1430;border:0;border-radius:6px;padding:10px 16px;margin:3px;min-width:52px}
+a{color:#d9a441}
+</style></head><body>
+<h1>Tiamok Chase</h1><div id="hud"></div>
+<div style="font-size:13px;color:#d9a441">Fill the gold bar to become Queen. Grab ❄ freeze, ♜ smash walls, ✦ magnet.</div>
+<canvas id="c" width="570" height="570"></canvas>
+<div><button data-d="0,-1">▲</button></div>
+<div><button data-d="-1,0">◀</button><button id="leap">Leap</button><button data-d="1,0">▶</button></div>
+<div><button data-d="0,1">▼</button></div>
+<div><button id="pause">Pause</button><button id="mute">Sound on</button> <a href="index.html">Back to SHIKKHA</a></div>
+<script src="tiamok-chase.js"></script></body></html>
