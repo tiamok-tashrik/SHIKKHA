@@ -1,63 +1,79 @@
 # SHIKKHA
 
-**A smarter way to learn — built by Tiamok Technology.**
+**A bilingual study planner and virtual learning space by Tiamok Technology.**
 
-SHIKKHA is an all-in-one learning platform designed to bring study planning, AI-assisted learning, educational tools, and interactive activities together in one place. It includes Bangla and English support.
+SHIKKHA is a browser-based learning app designed for Bangladeshi students in Classes 6–12. It brings study planning, progress tracking, practice, interactive simulations and on-device learning guidance into one installable web app.
 
-## Highlights
+## Features
 
-- **Study planning** — organize learning and study tasks.
-- **Tiamok AI** — AI-assisted learning experiences.
-- **Tiamok Lab** — a collection of interactive learning tools.
-- **PDF listening** — listen to supported PDF learning material.
-- **Learning games** — educational activities, including chess and other games.
-- **Bilingual experience** — English and Bangla interface support.
-
-## Technology
-
-The project is a browser-based web application built with HTML, CSS, and JavaScript. It includes standalone pages and scripts for learning tools and games, plus a web app manifest and service-worker support.
+- **Bangla and English interface** — language-aware labels and learning content.
+- **Study dashboard** — review progress, study goals, activity and statistics.
+- **Subjects and chapters** — organise subjects and track chapter progress.
+- **Study planning** — tasks, routines, daily goals and a focus timer.
+- **Practice and review** — tests, answer review and topic/weakness insights.
+- **Tiamok AI** — on-device analysis of recorded study and practice data; the supplied source does not configure a remote AI API.
+- **Tiamok Lab** — interactive learning simulations across science, mathematics and astronomy.
+- **Learning games** — chess and other practice/arcade experiences.
+- **PDF listening** — PDF.js extraction with browser speech synthesis; available voices depend on the device.
+- **Installable and offline-aware** — web app manifest and service-worker app-shell cache.
 
 ## Run locally
 
-Because this is a browser application, you can open `index.html` directly for a basic local preview. For the most reliable experience (especially service-worker and browser API features), serve the project through a local HTTP server.
-
-For example, with Python installed:
+Serve the project root over HTTP rather than opening `index.html` as a `file://` URL.
 
 ```bash
-python -m http.server 8000
+python -m http.server 8080
 ```
 
-Then open [http://localhost:8000](http://localhost:8000).
+Then open:
+
+- Main app: http://localhost:8080/
+- PDF listening: http://localhost:8080/listen.html
+- Chess: http://localhost:8080/chess.html
 
 ## Project structure
 
 | Path | Purpose |
 | --- | --- |
 | `index.html` | Main SHIKKHA application |
-| `*.js` | Learning tools, games, and application features |
-| `chess.html`, `listen.html`, `tiamok-chase.html` | Standalone learning/activity pages |
-| `manifest.webmanifest` | Installable web-app metadata |
-| `sw.js`, `_worker.js` | Service-worker / worker functionality |
-| `vendor/` | Third-party browser libraries and their notices |
+| `listen.html`, `chess.html`, `tiamok-chase.html` | Standalone learning and activity pages |
+| `bank.js` | Main application data and study features |
+| `themes.js`, `extras.js` | Theme and supplementary UI |
+| `lab.js`, `graph.js` | Learning simulations and graphing |
+| `tiamok-brain.js` | On-device study analysis |
+| `qbimport.js`, `qlib.js` | Question-bank import and utilities |
+| `game.js`, `horror.js`, `chess.js`, `chess-engine.js`, `tiamok-chase.js` | Games and chess |
+| `_worker.js` | Cloudflare Pages advanced-mode worker and security headers |
+| `sw.js` | Browser service worker and offline cache |
+| `vendor/` | PDF.js distribution and its license |
 
-## Language
+## Deployment
 
-SHIKKHA supports English and Bangla. Language availability and translated content depend on the app's included dictionaries and learning content.
+The supplied `_worker.js` is written for **Cloudflare Pages advanced mode** and expects the static-assets binding named `ASSETS`.
 
-## Privacy and security
+1. Connect the repository to a Cloudflare Pages project.
+2. Leave the build command empty for this static project.
+3. Set the build output directory to the repository root (`/` or `.`, as accepted by the dashboard).
+4. Keep `_worker.js` at the project root.
+5. After deployment, test the main page, PDF reader, service-worker installation and offline reload.
 
-- Do not commit API keys, passwords, access tokens, private user data, or production credentials.
-- Treat user-provided learning material as private.
-- Review third-party dependencies and their licenses before changing or redistributing them.
-- See [SECURITY.md](SECURITY.md) for vulnerability reporting guidance.
+The published SHIKKHA site is currently available at https://shikkha.tiamok-technology.workers.dev/.
 
-## Contributing
+## Privacy and data
 
-Bug reports and improvements are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+The supplied Tiamok AI logic runs in the browser and does not configure a remote AI service. App data is stored in the browser; it is not automatically synchronized between devices. Clearing site data or changing browsers/devices can affect access to local data. Keep backup/export features available and test them before relying on them.
 
-## Project status
+## Security and contributing
 
-This repository is the source-code home for SHIKKHA. Some integrations may require their own credentials or hosting configuration. Verify features in a real browser before deploying changes to production.
+- See [SECURITY.md](SECURITY.md) for vulnerability reporting.
+- See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidance.
+- Never commit API keys, credentials, student records or private user data.
+
+## Third-party notices and license
+
+The `vendor/` directory contains PDF.js files and `vendor/PDFJS-LICENSE.txt`. Keep the license with those files.
+
+No project-wide open-source license is included. Public visibility on GitHub does not grant permission to reuse or redistribute the project. Third-party components remain subject to their own licenses.
 
 ---
 
