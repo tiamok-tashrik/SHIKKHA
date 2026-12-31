@@ -2,7 +2,7 @@
 
 **A bilingual study planner and virtual learning space by Tiamok Technology.**
 
-SHIKKHA is a browser-based learning app designed for Bangladeshi students in Classes 6–12. It brings study planning, progress tracking, practice, interactive simulations and on-device learning guidance into one installable web app.
+SHIKKHA is a browser-based learning app designed for Bangladeshi students in Classes 6–12. It brings study planning, progress tracking, practice, interactive simulations and on-device learning guidance into one installable web app.\n\n> **Repository status:** The project documentation is published here, but the full application source bundle still needs to be uploaded. The live app is available at the link below.
 
 ## Features
 
