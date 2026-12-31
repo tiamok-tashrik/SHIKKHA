@@ -7,7 +7,7 @@
 
 SHIKKHA is designed for students in Classes 6–12. It brings study planning, progress tracking, practice, interactive simulations and browser-based learning tools together in one installable web app.
 
-> **Repository status:** This repository currently contains project documentation and repository guidance. The complete application source and assets have not yet been committed here. The live app is available at the link above.
+> **Repository status:** The main application source and most assets are now committed. The `vendor/` directory containing PDF.js is still missing, so the PDF import/listening features and service-worker installation need that directory before this checkout is complete. The live app is available at the link above.
 
 ## What SHIKKHA offers
 
@@ -28,11 +28,17 @@ SHIKKHA is designed for students in Classes 6–12. It brings study planning, pr
 
 ## Source availability
 
-The repository is being prepared as the public home for SHIKKHA. At present, the application source bundle is not included. Once the source is uploaded, this README's project structure and setup instructions will be updated to match the actual files.
+The main application files are now present in this repository. The three files expected under `vendor/` are not yet present: `pdf.min.mjs`, `pdf.worker.min.mjs`, and `PDFJS-LICENSE.txt`. The service worker currently precaches the two PDF.js modules, so its install step will fail while they are missing. Add the complete `vendor/` directory before treating this source checkout as release-complete.
 
 ## Local development
 
-Local setup instructions will be added alongside the application source. The intended app is a browser-based project and should be served over HTTP rather than opened directly with a `file://` URL.
+This is a static browser app; no package manager or build step is defined in the repository. From the project root, you can serve it locally with Python's built-in server:
+
+\`\`\`bash
+python -m http.server 8000
+\`\`\`
+
+Then open `http://localhost:8000/`. Do not open `index.html` directly with a `file://` URL. PDF features also require the missing `vendor/` files noted above.
 
 ## Deployment notes
 
@@ -53,7 +59,7 @@ The documented Tiamok AI feature analyses study data in the browser and does not
 
 The project is licensed under the [MIT License](LICENSE). This license applies to SHIKKHA's project code and documentation; third-party components are not relicensed by it and remain subject to their own terms.
 
-The prepared app bundle includes PDF.js and its corresponding license notice. Preserve third-party license files when distributing those assets.
+The original app bundle includes PDF.js and its corresponding license notice, but those three `vendor/` files are currently missing from this repository. Restore them and preserve the PDF.js license notice when distributing those assets.
 
 ---
 
