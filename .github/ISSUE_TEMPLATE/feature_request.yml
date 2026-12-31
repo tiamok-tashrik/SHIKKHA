@@ -1,0 +1,33 @@
+name: Feature request
+description: Suggest an improvement or new learning feature.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem should this solve?
+      description: Explain the student or teacher need.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Describe your idea
+      description: What should SHIKKHA do?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Related area
+      options:
+        - Study planner
+        - Tests and practice
+        - Bangla / English
+        - Tiamok Lab
+        - Games
+        - Accessibility
+        - Other
+    validations:
+      required: true
