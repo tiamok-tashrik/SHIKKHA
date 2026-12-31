@@ -51,9 +51,9 @@ The documented Tiamok AI feature analyses study data in the browser and does not
 
 ## Third-party notices and license
 
-The prepared app bundle includes PDF.js and its corresponding license notice. Preserve third-party license files when distributing those assets.
+The project is licensed under the [MIT License](LICENSE). This license applies to SHIKKHA's project code and documentation; third-party components are not relicensed by it and remain subject to their own terms.
 
-No project-wide open-source license has been added. Public visibility on GitHub does not grant permission to reuse or redistribute the project. Third-party components remain subject to their own licenses.
+The prepared app bundle includes PDF.js and its corresponding license notice. Preserve third-party license files when distributing those assets.
 
 ---
 
