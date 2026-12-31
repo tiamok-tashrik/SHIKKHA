@@ -1,79 +1,59 @@
 # SHIKKHA
 
-**A bilingual study planner and virtual learning space by Tiamok Technology.**
+**A bilingual study planner and interactive learning space by Tiamok Technology.**
 
-SHIKKHA is a browser-based learning app designed for Bangladeshi students in Classes 6–12. It brings study planning, progress tracking, practice, interactive simulations and on-device learning guidance into one installable web app.\n\n> **Repository status:** The project documentation is published here, but the full application source bundle still needs to be uploaded. The live app is available at the link below.
+[![Live app](https://img.shields.io/badge/Live%20app-Open-16a34a?style=for-the-badge)](https://shikkha.tiamok-technology.workers.dev/)
+[![Repository](https://img.shields.io/badge/GitHub-Source%20repository-181717?style=for-the-badge&logo=github)](https://github.com/tiamok-tashrik/SHIKKHA)
 
-## Features
+SHIKKHA is designed for students in Classes 6–12. It brings study planning, progress tracking, practice, interactive simulations and browser-based learning tools together in one installable web app.
 
-- **Bangla and English interface** — language-aware labels and learning content.
-- **Study dashboard** — review progress, study goals, activity and statistics.
-- **Subjects and chapters** — organise subjects and track chapter progress.
-- **Study planning** — tasks, routines, daily goals and a focus timer.
-- **Practice and review** — tests, answer review and topic/weakness insights.
-- **Tiamok AI** — on-device analysis of recorded study and practice data; the supplied source does not configure a remote AI API.
-- **Tiamok Lab** — interactive learning simulations across science, mathematics and astronomy.
-- **Learning games** — chess and other practice/arcade experiences.
-- **PDF listening** — PDF.js extraction with browser speech synthesis; available voices depend on the device.
-- **Installable and offline-aware** — web app manifest and service-worker app-shell cache.
+> **Repository status:** This repository currently contains project documentation and repository guidance. The complete application source and assets have not yet been committed here. The live app is available at the link above.
 
-## Run locally
+## What SHIKKHA offers
 
-Serve the project root over HTTP rather than opening `index.html` as a `file://` URL.
+- **Bangla and English** — a bilingual interface and learning experience.
+- **Study dashboard** — goals, activity, progress and study statistics.
+- **Subjects and chapters** — organise learning and monitor chapter progress.
+- **Planning tools** — tasks, routines, daily goals and a focus timer.
+- **Practice and review** — tests, answer review and topic-level insights.
+- **Tiamok AI** — browser-side analysis of recorded study and practice data; the documented source does not configure a remote AI API.
+- **Tiamok Lab** — interactive science, mathematics and astronomy simulations.
+- **Learning games** — chess and other practice/arcade activities.
+- **PDF listening** — PDF.js text extraction with the browser's speech synthesis.
+- **PWA support** — installable app experience with service-worker caching.
 
-```bash
-python -m http.server 8080
-```
+## Live application
 
-Then open:
+**[Open SHIKKHA](https://shikkha.tiamok-technology.workers.dev/)**
 
-- Main app: http://localhost:8080/
-- PDF listening: http://localhost:8080/listen.html
-- Chess: http://localhost:8080/chess.html
+## Source availability
 
-## Project structure
+The repository is being prepared as the public home for SHIKKHA. At present, the application source bundle is not included. Once the source is uploaded, this README's project structure and setup instructions will be updated to match the actual files.
 
-| Path | Purpose |
-| --- | --- |
-| `index.html` | Main SHIKKHA application |
-| `listen.html`, `chess.html`, `tiamok-chase.html` | Standalone learning and activity pages |
-| `bank.js` | Main application data and study features |
-| `themes.js`, `extras.js` | Theme and supplementary UI |
-| `lab.js`, `graph.js` | Learning simulations and graphing |
-| `tiamok-brain.js` | On-device study analysis |
-| `qbimport.js`, `qlib.js` | Question-bank import and utilities |
-| `game.js`, `horror.js`, `chess.js`, `chess-engine.js`, `tiamok-chase.js` | Games and chess |
-| `_worker.js` | Cloudflare Pages advanced-mode worker and security headers |
-| `sw.js` | Browser service worker and offline cache |
-| `vendor/` | PDF.js distribution and its license |
+## Local development
 
-## Deployment
+Local setup instructions will be added alongside the application source. The intended app is a browser-based project and should be served over HTTP rather than opened directly with a `file://` URL.
 
-The supplied `_worker.js` is written for **Cloudflare Pages advanced mode** and expects the static-assets binding named `ASSETS`.
+## Deployment notes
 
-1. Connect the repository to a Cloudflare Pages project.
-2. Leave the build command empty for this static project.
-3. Set the build output directory to the repository root (`/` or `.`, as accepted by the dashboard).
-4. Keep `_worker.js` at the project root.
-5. After deployment, test the main page, PDF reader, service-worker installation and offline reload.
+The prepared application bundle's `_worker.js` is written for **Cloudflare Pages advanced mode** and expects the static-assets binding named `ASSETS`. The public live URL currently uses a `workers.dev` hostname; do not assume the Pages configuration described above is the exact configuration currently serving that deployment.
 
-The published SHIKKHA site is currently available at https://shikkha.tiamok-technology.workers.dev/.
+## Privacy
 
-## Privacy and data
+The documented Tiamok AI feature analyses study data in the browser and does not configure a remote AI service. Browser-local data may not automatically synchronize across devices. Users should retain backups of important study information.
 
-The supplied Tiamok AI logic runs in the browser and does not configure a remote AI service. App data is stored in the browser; it is not automatically synchronized between devices. Clearing site data or changing browsers/devices can affect access to local data. Keep backup/export features available and test them before relying on them.
+## Contributing and security
 
-## Security and contributing
-
-- See [SECURITY.md](SECURITY.md) for vulnerability reporting.
-- See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidance.
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing changes.
+- Use the [bug report](https://github.com/tiamok-tashrik/SHIKKHA/issues/new?template=bug_report.yml) or [feature request](https://github.com/tiamok-tashrik/SHIKKHA/issues/new?template=feature_request.yml) templates.
+- For vulnerability reports, see [SECURITY.md](SECURITY.md).
 - Never commit API keys, credentials, student records or private user data.
 
 ## Third-party notices and license
 
-The `vendor/` directory contains PDF.js files and `vendor/PDFJS-LICENSE.txt`. Keep the license with those files.
+The prepared app bundle includes PDF.js and its corresponding license notice. Preserve third-party license files when distributing those assets.
 
-No project-wide open-source license is included. Public visibility on GitHub does not grant permission to reuse or redistribute the project. Third-party components remain subject to their own licenses.
+No project-wide open-source license has been added. Public visibility on GitHub does not grant permission to reuse or redistribute the project. Third-party components remain subject to their own licenses.
 
 ---
 
