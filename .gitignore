@@ -1,0 +1,31 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+*.tmp
+*.bak
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+
+# Local archives and backups
+*.zip
+*.7z
+*.tar
+*.tar.gz
